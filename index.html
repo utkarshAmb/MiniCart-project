@@ -4,14 +4,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MiniStore — a full-stack storefront demo</title>
+  <title>MiniStore | React storefront demo</title>
   <meta name="description"
     content="MiniStore is a front-end eCommerce demo built with React, CSS, and Bootstrap." />
-  <link rel="icon" href="./logo2.png" />
+  <link rel="icon" href="./logo-mark.png" />
+
+  <script>
+    /* Apply the saved or system theme before first paint. */
+    (function () {
+      var t = 'light';
+      try {
+        t = localStorage.getItem('ministore.theme') ||
+          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      } catch (e) { }
+      document.documentElement.dataset.theme = t;
+      document.documentElement.dataset.bsTheme = t;
+    })();
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap"
+    rel="stylesheet" />
 </head>
 
 <body>

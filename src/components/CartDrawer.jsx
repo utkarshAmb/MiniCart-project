@@ -1,5 +1,6 @@
 import Offcanvas from 'react-bootstrap/Offcanvas';
 import FlashButton from './FlashButton.jsx';
+import Magnetic from './Magnetic.jsx';
 import SafeImage from './SafeImage.jsx';
 import { formatPrice } from '../utils.js';
 
@@ -50,13 +51,15 @@ export default function CartDrawer({ show, onHide, cart, byId, onChangeQty, onRe
             <span className="label">Total</span>
             <span className="total" id="cart-total">{formatPrice(totalCents)}</span>
           </div>
-          <FlashButton
-            id="checkout-btn"
-            className="btn-solid btn-block"
-            label="Checkout"
-            flashLabel={'Thanks! This is a demo \u2713'}
-            duration={2200}
-          />
+          <Magnetic block>
+            <FlashButton
+              id="checkout-btn"
+              className="btn-solid btn-block"
+              label="Checkout"
+              flashLabel={'Thanks! This is a demo \u2713'}
+              duration={2200}
+            />
+          </Magnetic>
         </div>
       </Offcanvas.Body>
     </Offcanvas>
